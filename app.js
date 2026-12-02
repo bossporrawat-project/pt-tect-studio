@@ -24,22 +24,27 @@ const CONTENT = {
     heroCaptionTitle: "Hospitality Concept Redesign",
     heroCaptionSub: "Mobile-first booking flow",
     heroSpeedTag: "Load time: 1.1s",
+    tryLiveDemo: "Try Live Demo ↗",
+    openDemoShort: "Live Demo ↗",
+    openLiveDemo: "Open Live Interactive Demo ↗",
+    requestThisStyle: "Request This Style",
 
     workEyebrow: "Concept Redesign Showcases",
     workTitle: "Built for real conversion, not just pretty mockups.",
     workLead:
-      "Explore our concept redesigns across hospitality, healthcare, and local trades—showing exactly what we improve on mobile speed, visual hierarchy, and call-to-action clarity.",
+      "Explore our live interactive concept demos across hospitality, healthcare, and local trades—showing exactly what we improve on mobile speed, visual hierarchy, and call-to-action clarity.",
     tabResort: "Boutique Resort",
     tabDental: "Dental Clinic",
     tabServices: "Roofing & Home Services",
     beforeLabel: "Common Issues We Fix",
     afterLabel: "Our Redesign Result",
     showcaseNote:
-      "* Representative concept designs created by P.T. Tect Studio to illustrate our layout, speed, and conversion standards.",
+      "* Representative live concept demos created by P.T. Tect Studio—click 'Open Live Interactive Demo' to test the actual clickable experience.",
 
     showcases: {
       resort: {
         img: "assets/resort-showcase.jpg",
+        demoUrl: "demos/resort.html",
         kicker: "Hospitality • Direct Booking Focus",
         title: "Boutique Resort & Villa Homepage",
         desc: "Many independent resorts lose 15–20% commission to OTAs because their own website is slow or hard to navigate on phones. We put rooms, trust, and direct booking front and center.",
@@ -56,6 +61,7 @@ const CONTENT = {
       },
       dental: {
         img: "assets/dental-showcase.jpg",
+        demoUrl: "demos/dental.html",
         kicker: "Healthcare • Patient Trust & Booking",
         title: "Modern Dental & Medical Clinic",
         desc: "Patients judge clinic quality within 3 seconds of opening a website. A calm editorial layout paired with visible Google reviews and one-tap appointment booking immediately lifts inquiries.",
@@ -72,6 +78,7 @@ const CONTENT = {
       },
       services: {
         img: "assets/services-showcase.jpg",
+        demoUrl: "demos/services.html",
         kicker: "Local Trades • Lead Generation",
         title: "Roofing, HVAC & Home Services",
         desc: "Homeowners comparing contractors want three things fast: proof you're licensed & trusted, what services you cover, and a frictionless way to request an estimate from their phone.",
@@ -128,7 +135,7 @@ const CONTENT = {
 
     pBtn: "Start With Free Preview",
     extraPricing:
-      "<strong>Need more pages or ongoing support?</strong> Business Multi-Page Redesign (3–5 pages) is <strong>$349</strong> • Full Speed + Local SEO Boost is <strong>$249</strong> • Monthly Website Care is <strong>$79/mo</strong>. Payments accepted securely via <strong>PayPal Invoice</strong> (Credit/Debit Card or PayPal).",
+      "<strong>Need more pages or ongoing support?</strong> Business Multi-Page Redesign (3–5 pages) is <strong>$349</strong> • Full Speed + Local SEO Boost is <strong>$249</strong> • Monthly Website Care is <strong>$79/mo</strong>. International payments accepted in <strong>USD / EUR</strong> via <strong>PayPal Invoice</strong> (Credit/Debit Card or PayPal) or <strong>Wise Bank Transfer</strong>.",
 
     processEyebrow: "Zero-Risk Process",
     processTitle: "From free preview to live site in 3 simple steps.",
@@ -138,7 +145,7 @@ const CONTENT = {
       "Send us your current website URL. Within 24 hours we share a tailored homepage preview or 1-page Speed & SEO audit at zero cost.",
     s2Title: "50% Deposit & Rapid Build",
     s2Desc:
-      "If you love the direction, confirm your package with a 50% deposit via PayPal Invoice. We build and optimize within 2–5 days.",
+      "If you love the direction, confirm your package with a 50% deposit via PayPal Invoice or Wise transfer. We build and optimize within 2–5 days.",
     s3Title: "Review, Final 50% & Launch",
     s3Desc:
       "Review your finished site, request any adjustments included in your revisions, settle the remaining 50%, and go live smoothly.",
@@ -152,7 +159,7 @@ const CONTENT = {
       },
       {
         q: "How do international payments and invoices work?",
-        a: "We send an official PayPal Invoice in USD (50% upfront, 50% upon approval). You can pay with any credit/debit card or PayPal account—no extra account needed."
+        a: "We send a clear official invoice in USD or EUR (50% deposit, 50% upon approval). Pay securely via PayPal Invoice (Credit/Debit Card or PayPal) or low-fee Wise bank transfer."
       },
       {
         q: "Will my current website go offline during the work?",
@@ -176,8 +183,18 @@ const CONTENT = {
     fOpt3: "Combo: Redesign + Speed & SEO ($299)",
     fOpt4: "Multi-Page Business Redesign ($349+)",
     fSubmit: "Open Pre-Filled Email Request",
-    directEmailLabel: "Direct Email:",
+    directEmailLabel: "Direct Studio Email",
     fastworkLabel: "Verified Freelance Profile (Fastwork):",
+    qcFastworkBadge: "Verified Platform • Escrow Protected",
+    qcFastworkTitle: "Book Safely via Fastwork",
+    qcFastworkSub: "Verified studio profile with platform escrow protection",
+    qcFastworkBtn: "Open Fastwork ↗",
+    qcEmailSub: "Fast reply within 24 hours • EN / TH",
+    copyEmailBtn: "Copy Email",
+    copiedLabel: "Copied! ✓",
+    qcEmailBtn: "Email Now",
+    payTrustNote:
+      "Global payments accepted in USD & EUR via PayPal Invoice (Card / PayPal) or Wise Bank Transfer. Thailand payments via Fastwork or Thai QR.",
     footerCopy: "© 2026 P.T. Tect Studio • Independent Web Redesign & Performance Studio (Bangkok, Thailand)"
   },
 
@@ -206,22 +223,27 @@ const CONTENT = {
     heroCaptionTitle: "ตัวอย่างรีดีไซน์เว็บร้าน/รีสอร์ท",
     heroCaptionSub: "เน้นปุ่มจองตรงและใช้งานง่ายบนมือถือ",
     heroSpeedTag: "โหลดไว ~1.1 วิ",
+    tryLiveDemo: "ทดลองเล่นเว็บจริง ↗",
+    openDemoShort: "เปิดดูเว็บจริง ↗",
+    openLiveDemo: "เปิดดูเว็บตัวอย่างจริง (คลิกเล่นได้) ↗",
+    requestThisStyle: "ขอดีไซน์แนวนี้ให้เว็บคุณ",
 
-    workEyebrow: "ตัวอย่างแนวทางการรีดีไซน์ (Concept Showcases)",
-    workTitle: "ออกแบบเพื่อเพิ่มยอดทักและยอดจอง ไม่ใช่แค่สวยอย่างเดียว",
+    workEyebrow: "ตัวอย่างแนวทางการรีดีไซน์ (Live Concept Demos)",
+    workTitle: "ออกแบบเพื่อเพิ่มยอดทักและยอดจอง กดทดลองใช้งานจริงได้เลย",
     workLead:
-      "ดูตัวอย่างแนวทางการออกแบบและจุดที่เราปรับปรุงจริงในแต่ละธุรกิจ ทั้งความเร็วบนมือถือ โครงสร้างข้อมูล และปุ่มติดต่อ/จองที่เห็นชัดตั้งแต่เปิดหน้าแรก",
+      "คลิกดูและทดลองเล่นเว็บตัวอย่างจริงในแต่ละธุรกิจ ทั้งความเร็วบนมือถือ ระบบคำนวณราคา/เลือกห้องพัก และปุ่มติดต่อ/จองที่เห็นชัดตั้งแต่เปิดหน้าแรก",
     tabResort: "รีสอร์ท & โรงแรม",
     tabDental: "คลินิกทันตกรรม/ความงาม",
     tabServices: "ธุรกิจบริการ & ช่าง",
     beforeLabel: "ปัญหาที่เจอบ่อยในเว็บเดิม",
     afterLabel: "สิ่งที่เราปรับปรุงให้ใหม่",
     showcaseNote:
-      "* ตัวอย่างแนวทางการออกแบบ (Concept Designs) โดย P.T. Tect Studio เพื่อแสดงมาตรฐานด้านดีไซน์ ความเร็ว และ UX ของสตูดิโอ",
+      "* ตัวอย่างเว็บคอนเซปต์จริง (Live Concept Demos) โดย P.T. Tect Studio — กดปุ่ม 'เปิดดูเว็บตัวอย่างจริง' เพื่อทดลองคลิกใช้งานได้ทันที",
 
     showcases: {
       resort: {
         img: "assets/resort-showcase.jpg",
+        demoUrl: "demos/resort.html",
         kicker: "ธุรกิจที่พัก • เน้นเพิ่มยอดจองตรง",
         title: "หน้าแรกสำหรับรีสอร์ท & พูลวิลล่า",
         desc: "รีสอร์ทหลายแห่งเสียค่าคอมมิชชัน OTA 15–20% เพราะเว็บตัวเองโหลดช้าหรือดูยากบนมือถือ เราจัดวางภาพห้องพักและปุ่มจองตรง/แอดไลน์ให้เด่นชัดตั้งแต่หน้าจอแรก",
@@ -238,6 +260,7 @@ const CONTENT = {
       },
       dental: {
         img: "assets/dental-showcase.jpg",
+        demoUrl: "demos/dental.html",
         kicker: "คลินิก • สร้างความมั่นใจ & นัดหมายง่าย",
         title: "เว็บไซต์คลินิกทันตกรรม & คลินิกเฉพาะทาง",
         desc: "คนไข้ตัดสินใจเชื่อมั่นคลินิกภายใน 3 วินาทีแรก ดีไซน์ที่สะอาดตาพร้อมรีวิวลูกค้าจริงและปุ่มนัดหมายที่กดได้ทันที ช่วยเพิ่มยอดทักแชตและโทรนัดได้ชัดเจน",
@@ -254,6 +277,7 @@ const CONTENT = {
       },
       services: {
         img: "assets/services-showcase.jpg",
+        demoUrl: "demos/services.html",
         kicker: "ธุรกิจบริการ • เน้นเก็บลูกค้าใหม่",
         title: "เว็บไซต์ธุรกิจรับเหมา & บริการในพื้นที่",
         desc: "ลูกค้าที่กำลังเปรียบเทียบผู้ให้บริการต้องการเห็น 3 อย่างเร็วที่สุด: ความน่าเชื่อถือ, บริการที่รับทำ และปุ่มขอใบเสนอราคา/ติดต่อที่กดได้ทันทีจากมือถือ",
@@ -334,7 +358,7 @@ const CONTENT = {
       },
       {
         q: "ชำระเงินช่องทางไหนได้บ้าง? จ้างผ่าน Fastwork ได้ไหม?",
-        a: "ได้ครับ สามารถจ้างผ่านโปรไฟล์ยืนยันตัวตน Fastwork ของ P.T. Tect Studio เพื่อความมั่นใจ หรือชำระตรงผ่าน Thai QR Payment (Bangkok Bank Merchant Pro) ได้เลยครับ"
+        a: "ได้ครับ สามารถจ้างผ่านโปรไฟล์ยืนยันตัวตน Fastwork ของ P.T. Tect Studio เพื่อความมั่นใจ หรือชำระตรงผ่าน Thai QR Payment (ลูกค้าต่างประเทศรับ PayPal Invoice และ Wise USD/EUR) ได้เลยครับ"
       },
       {
         q: "ออกใบเสร็จรับเงินได้ไหม?",
@@ -358,8 +382,18 @@ const CONTENT = {
     fOpt3: "แพ็กเกจ Combo: รีดีไซน์ + Speed & SEO (3,900 ฿)",
     fOpt4: "รีดีไซน์ครบเว็บ 3–5 หน้า (4,900 ฿)",
     fSubmit: "สร้างอีเมลส่งคำขอฟรีทันที",
-    directEmailLabel: "อีเมลติดต่อโดยตรง:",
+    directEmailLabel: "อีเมลติดต่อสตูดิโอโดยตรง",
     fastworkLabel: "โปรไฟล์ยืนยันตัวตน Fastwork:",
+    qcFastworkBadge: "แนะนำสำหรับลูกค้าไทย • ระบบตัวกลางปลอดภัย",
+    qcFastworkTitle: "จ้างผ่าน Fastwork (มีระบบคุ้มครองเงิน)",
+    qcFastworkSub: "โปรไฟล์ยืนยันตัวตนของ P.T. Tect Studio ปลอดภัย 100%",
+    qcFastworkBtn: "เปิดหน้า Fastwork ↗",
+    qcEmailSub: "ตอบกลับไวภายใน 24 ชม. • รับทั้งงานไทยและต่างประเทศ",
+    copyEmailBtn: "คัดลอกอีเมล",
+    copiedLabel: "คัดลอกแล้ว ✓",
+    qcEmailBtn: "ส่งอีเมลทันที",
+    payTrustNote:
+      "รองรับการชำระเงินผ่าน Fastwork, Thai QR (ออกใบเสร็จ/รองรับหัก ณ ที่จ่าย 3%) และ PayPal Invoice / Wise (USD, EUR) สำหรับลูกค้าต่างประเทศ",
     footerCopy: "© 2026 P.T. Tect Studio • สตูดิโอรีดีไซน์เว็บไซต์และปรับสปีด SEO (กรุงเทพมหานคร, ประเทศไทย)"
   }
 };
@@ -375,6 +409,11 @@ function renderShowcase() {
   document.getElementById("showcaseKicker").textContent = item.kicker;
   document.getElementById("showcaseTitle").textContent = item.title;
   document.getElementById("showcaseDesc").textContent = item.desc;
+
+  const demoBtn = document.getElementById("showcaseDemoBtn");
+  const imgLink = document.getElementById("showcaseImgLink");
+  if (demoBtn && item.demoUrl) demoBtn.href = item.demoUrl;
+  if (imgLink && item.demoUrl) imgLink.href = item.demoUrl;
 
   document.getElementById("beforeList").innerHTML = item.before.map((t) => `<li>${t}</li>`).join("");
   document.getElementById("afterList").innerHTML = item.after.map((t) => `<li>${t}</li>`).join("");
@@ -443,6 +482,29 @@ document.addEventListener("DOMContentLoaded", () => {
       renderShowcase();
     });
   });
+
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = "pttect.studio@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const tmp = document.createElement("textarea");
+        tmp.value = email;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+      }
+      copyBtn.classList.add("copied");
+      copyBtn.textContent = CONTENT[currentLang].copiedLabel;
+      setTimeout(() => {
+        copyBtn.classList.remove("copied");
+        copyBtn.textContent = CONTENT[currentLang].copyEmailBtn;
+      }, 2200);
+    });
+  }
 
   const form = document.getElementById("previewForm");
   form.addEventListener("submit", (e) => {

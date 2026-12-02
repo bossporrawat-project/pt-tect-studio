@@ -73,13 +73,19 @@
 
         <div class="hero-visual">
           <div class="hero-frame">
-            <img src="assets/resort-showcase.jpg" alt="Boutique resort homepage redesign showcase by P.T. Tect Studio" />
+            <a href="demos/resort.html" target="_blank" rel="noopener noreferrer" class="showcase-media-link" aria-label="Open Live Resort Demo">
+              <img src="assets/resort-showcase.jpg" alt="Boutique resort homepage redesign showcase by P.T. Tect Studio" />
+              <span class="demo-pill-overlay" data-i18n="tryLiveDemo">Try Live Demo ↗</span>
+            </a>
             <div class="hero-caption">
               <div>
                 <strong data-i18n="heroCaptionTitle">Hospitality Concept Redesign</strong>
                 <div data-i18n="heroCaptionSub">Mobile-first booking flow</div>
               </div>
-              <span class="speed-tag" data-i18n="heroSpeedTag">Load time: 1.1s</span>
+              <div class="hero-caption-right">
+                <span class="speed-tag" data-i18n="heroSpeedTag">Load time: 1.1s</span>
+                <a href="demos/resort.html" target="_blank" rel="noopener noreferrer" class="hero-demo-link" data-i18n="openDemoShort">Live Demo ↗</a>
+              </div>
             </div>
           </div>
         </div>
@@ -105,7 +111,10 @@
 
         <div class="showcase-stage">
           <div class="showcase-media">
-            <img id="showcaseImg" src="assets/resort-showcase.jpg" alt="Concept website showcase" />
+            <a id="showcaseImgLink" href="demos/resort.html" target="_blank" rel="noopener noreferrer" class="showcase-media-link">
+              <img id="showcaseImg" src="assets/resort-showcase.jpg" alt="Concept website showcase" />
+              <span class="demo-pill-overlay" data-i18n="tryLiveDemo">Try Live Demo ↗</span>
+            </a>
           </div>
           <div class="showcase-details">
             <div>
@@ -122,6 +131,11 @@
                   <div class="compare-label" data-i18n="afterLabel">Our Redesign Result</div>
                   <ul id="afterList" class="compare-list"></ul>
                 </div>
+              </div>
+
+              <div class="showcase-actions">
+                <a id="showcaseDemoBtn" href="demos/resort.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="openLiveDemo">Open Live Interactive Demo ↗</a>
+                <a href="#contact" class="btn btn-secondary btn-sm" data-i18n="requestThisStyle">Request This Style</a>
               </div>
             </div>
             <p class="showcase-note" data-i18n="showcaseNote"></p>
@@ -229,15 +243,33 @@
           <p data-i18n="ctaLead">
             Drop your website URL below and we'll email back within 24 hours with clear, actionable improvements—no pressure, no sales calls.
           </p>
-          <div class="direct-links">
-            <div>
-              <span data-i18n="directEmailLabel">Direct Email:</span>
-              <a href="mailto:pttect.studio@gmail.com">pttect.studio@gmail.com</a>
+          <div class="quick-contact-cards">
+            <div class="qc-card qc-card-fastwork">
+              <div>
+                <div class="qc-label" data-i18n="qcFastworkBadge">Verified Platform • Escrow Protected</div>
+                <div class="qc-value" data-i18n="qcFastworkTitle">Book Safely via Fastwork</div>
+                <div class="qc-sub" data-i18n="qcFastworkSub">Official verified profile for Thai &amp; bilingual clients</div>
+              </div>
+              <a href="https://fastwork.co/user/p.t._tect_studio" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta btn-sm" data-i18n="qcFastworkBtn">Open Fastwork ↗</a>
             </div>
-            <div>
-              <span data-i18n="fastworkLabel">Verified Freelance Profile (Fastwork):</span>
-              <a href="https://fastwork.co/user/p.t._tect_studio" target="_blank" rel="noopener noreferrer">fastwork.co/user/p.t._tect_studio</a>
+
+            <div class="qc-card">
+              <div>
+                <div class="qc-label" data-i18n="directEmailLabel">Direct Studio Email</div>
+                <div class="qc-value">
+                  <a href="mailto:pttect.studio@gmail.com">pttect.studio@gmail.com</a>
+                </div>
+                <div class="qc-sub" data-i18n="qcEmailSub">Fast reply within 24 hours • EN / TH</div>
+              </div>
+              <div class="qc-actions">
+                <button type="button" id="copyEmailBtn" class="copy-btn" data-i18n="copyEmailBtn">Copy Email</button>
+                <a href="mailto:pttect.studio@gmail.com" class="btn btn-primary btn-sm" data-i18n="qcEmailBtn">Email Now</a>
+              </div>
             </div>
+          </div>
+
+          <div class="pay-trust-note" data-i18n="payTrustNote">
+            Global payments accepted in USD &amp; EUR via PayPal Invoice (Card / PayPal) or Wise Bank Transfer. Thailand payments via Fastwork or Thai QR.
           </div>
         </div>
 

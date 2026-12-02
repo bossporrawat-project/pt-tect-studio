@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sairee Cove Boutique Resort — Live Concept Demo by P.T. Tect Studio</title>
+  <meta name="description" content="Interactive boutique resort & pool villa website concept demo designed by P.T. Tect Studio for faster mobile loading and higher direct bookings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #faf7f2;
+      --surface: #ffffff;
+      --sand-deep: #f0e9dd;
+      --ink: #162022;
+      --muted: #566366;
+      --ocean: #0e4f5c;
+      --ocean-dark: #093943;
+      --ocean-soft: #e4f0f2;
+      --terracotta: #b85a32;
+      --terracotta-hover: #9d4925;
+      --border: rgba(22, 32, 34, 0.1);
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Studio Demo Top Banner */
+    .studio-bar {
+      background: #12181a;
+      color: #e9e4db;
+      font-size: 13px;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .studio-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #5bd6b2;
+      box-shadow: 0 0 0 4px rgba(91,214,178,0.2);
+    }
+    .studio-bar-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .studio-link {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12.5px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: background 0.2s;
+    }
+    .studio-link:hover { background: rgba(255,255,255,0.1); }
+    .studio-link.cta {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+    .studio-link.cta:hover { background: var(--terracotta-hover); }
+
+    /* Resort Nav */
+    .resort-nav {
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 16px;
+    }
+    .resort-logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ocean);
+    }
+    .resort-logo span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .nav-menu { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .nav-menu a:hover { color: var(--ocean); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ocean { background: var(--ocean); color: #fff; }
+    .btn-ocean:hover { background: var(--ocean-dark); transform: translateY(-1px); }
+    .btn-terracotta { background: var(--terracotta); color: #fff; }
+    .btn-terracotta:hover { background: var(--terracotta-hover); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--ocean); color: var(--ocean); }
+
+    /* Hero */
+    .hero { padding: 54px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      margin: 0 0 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .lead { font-size: 16.5px; color: var(--muted); margin: 0 0 26px; }
+    .perk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .pill {
+      background: var(--ocean-soft);
+      color: var(--ocean);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .hero-card {
+      background: var(--surface);
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 44px -18px rgba(14,79,92,0.22);
+    }
+    .hero-card img {
+      border-radius: 12px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .hero-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Quick Direct-Booking Widget Bar */
+    .booking-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 30px -14px rgba(22,32,34,0.12);
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--sand);
+      color: var(--ink);
+    }
+    .estimate-ribbon {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ocean);
+      background: var(--ocean-soft);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* Suites Section */
+    section.block { padding: 68px 0; }
+    section.tinted { background: var(--sand-deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 620px; margin-bottom: 32px; }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+    .suite-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .suite-tab {
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .suite-tab.active {
+      background: var(--ocean);
+      border-color: var(--ocean);
+      color: #fff;
+    }
+    .suite-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .suite-visual {
+      border-radius: 14px;
+      min-height: 270px;
+      padding: 26px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .suite-visual.v-ocean { background: linear-gradient(135deg, #0c4b59 0%, #1c7c85 55%, #d99b66 100%); }
+    .suite-visual.v-garden { background: linear-gradient(135deg, #24493b 0%, #4b7a5f 60%, #c8a26a 100%); }
+    .suite-visual.v-cliff { background: linear-gradient(135deg, #1d2d3a 0%, #3a5c72 58%, #c96f48 100%); }
+    .suite-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .suite-specs {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      background: rgba(12, 22, 25, 0.42);
+      padding: 12px 16px;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+    }
+    .price-compare {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .price-now { font-family: var(--serif); font-size: 34px; font-weight: 600; color: var(--ocean); }
+    .price-ota { font-size: 14px; color: var(--muted); text-decoration: line-through; }
+    .save-badge {
+      background: #fae8df;
+      color: var(--terracotta);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .amenity-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .amenity-list li::before { content: "✓ "; color: var(--ocean); font-weight: 700; }
+
+    /* Reviews & Highlights */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .stars { color: #d68a28; letter-spacing: 2px; margin-bottom: 10px; font-size: 15px; }
+    .card h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+    .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 18, 20, 0.65);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .modal h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 8px; }
+    .summary-box {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin: 14px 0 18px;
+    }
+    .demo-disclaimer {
+      font-size: 12.5px;
+      color: var(--ocean);
+      background: var(--ocean-soft);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Sticky Mobile Book Bar */
+    .mobile-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #12181a;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .suite-panel, .cards-3 { grid-template-columns: 1fr; }
+      .booking-strip { grid-template-columns: 1fr 1fr; }
+      .nav-menu { display: none; }
+    }
+    @media (max-width: 560px) {
+      .booking-strip, .amenity-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-bar">
+    <div class="container studio-bar-inner">
+      <div class="studio-badge">
+        <span class="dot-live"></span>
+        <span>Live Interactive Concept Demo • Built by <strong>P.T. Tect Studio</strong></span>
+      </div>
+      <div class="studio-bar-actions">
+        <a href="../index.html" class="studio-link">← Back to Portfolio</a>
+        <a href="../index.html#contact" class="studio-link cta">Want This Style for Your Hotel? →</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="resort-nav">
+    <div class="container nav-inner">
+      <a href="#" class="resort-logo">
+        Sairee Cove
+        <span>Boutique Pool Villas</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#suites">Suites &amp; Villas</a>
+        <a href="#experience">Direct Perks</a>
+        <a href="#reviews">Guest Reviews</a>
+      </nav>
+      <button type="button" class="btn btn-ocean" onclick="openBookingModal()">Book Direct — Save 15%</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Private Coastal Sanctuary • 12 Oceanfront Villas</p>
+            <h1>Wake up to calm turquoise water—book direct and skip OTA fees.</h1>
+            <p class="lead">
+              Intimate beachfront villas designed for slow mornings, private infinity pools, and effortless direct reservations with complimentary airport transfer and daily breakfast.
+            </p>
+            <div class="perk-pills">
+              <span class="pill">✓ 15% Off OTA Rates</span>
+              <span class="pill">✓ Free Breakfast Included</span>
+              <span class="pill">✓ Free Pier / Airport Transfer</span>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-terracotta" onclick="openBookingModal()">Check Availability</button>
+              <a href="#suites" class="btn btn-outline">Explore Villas</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="../assets/resort-showcase.jpg" alt="Sairee Cove Boutique Resort pool villa concept" />
+            <div class="hero-card-meta">
+              <span><strong>4.9 ★</strong> (312 verified guest reviews)</span>
+              <span style="color:var(--ocean);font-weight:700;">Instant Direct Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Direct-Booking Estimator -->
+        <div class="booking-strip" id="quickBook">
+          <div class="field">
+            <label for="suiteSelect">Villa Category</label>
+            <select id="suiteSelect" onchange="updateEstimate()">
+              <option value="ocean">Oceanfront Pool Villa ($245/night)</option>
+              <option value="garden">Garden Canopy Suite ($165/night)</option>
+              <option value="cliff">Cliffside Horizon Loft ($295/night)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nightsSelect">Length of Stay</label>
+            <select id="nightsSelect" onchange="updateEstimate()">
+              <option value="2">2 Nights</option>
+              <option value="3" selected>3 Nights (Popular)</option>
+              <option value="5">5 Nights</option>
+              <option value="7">7 Nights</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guestsSelect">Guests</label>
+            <select id="guestsSelect" onchange="updateEstimate()">
+              <option value="2 Adults">2 Adults</option>
+              <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
+              <option value="4 Adults">4 Adults</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="checkinInput">Check-in Date</label>
+            <input id="checkinInput" type="date" onchange="updateEstimate()" />
+          </div>
+          <button type="button" class="btn btn-ocean" onclick="openBookingModal()">Reserve Direct</button>
+        </div>
+
+        <div class="estimate-ribbon" id="estimateRibbon"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Villa Selector -->
+    <section id="suites" class="block tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Signature Accommodations</p>
+          <h2>Click a villa to compare direct rates &amp; private amenities.</h2>
+        </div>
+
+        <div class="suite-tabs">
+          <button type="button" class="suite-tab active" data-suite="ocean" onclick="selectSuite('ocean')">Oceanfront Pool Villa</button>
+          <button type="button" class="suite-tab" data-suite="garden" onclick="selectSuite('garden')">Garden Canopy Suite</button>
+          <button type="button" class="suite-tab" data-suite="cliff" onclick="selectSuite('cliff')">Cliffside Horizon Loft</button>
+        </div>
+
+        <div class="suite-panel">
+          <div id="suiteVisual" class="suite-visual v-ocean">
+            <span id="suiteTag" class="suite-tag">Most Booked • Private Infinity Pool</span>
+            <div id="suiteSpecs" class="suite-specs"></div>
+          </div>
+          <div>
+            <h3 id="suiteName" style="font-family:var(--serif);font-size:28px;margin:0 0 8px;"></h3>
+            <p id="suiteDesc" style="margin:0;color:var(--muted);font-size:15px;"></p>
+            <div class="price-compare">
+              <span id="suitePrice" class="price-now"></span>
+              <span id="suiteOta" class="price-ota"></span>
+              <span class="save-badge">SAVE 15% DIRECT</span>
+            </div>
+            <ul id="suiteAmenities" class="amenity-list"></ul>
+            <button type="button" class="btn btn-terracotta" onclick="bookSelectedSuite()">Book This Villa Direct →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Perks & Reviews -->
+    <section id="experience" class="block">
+      <div class="container">
+        <div class="section-head" id="reviews">
+          <p class="eyebrow">Why Guests Book Direct</p>
+          <h2>Built for trust and instant mobile conversion.</h2>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <h3>“Booking direct took 30 seconds on my phone.”</h3>
+            <p>We saved over $120 compared to Booking.com and the free pier pickup was waiting right when we arrived. — Hannah &amp; Lukas, Germany</p>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <h3>“Best sunset pool villa we've ever stayed in.”</h3>
+            <p>Everything on the website matched reality—calm, quiet, and the concierge answered our breakfast request right away. — Kenji T., Japan</p>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <h3>“Zero hidden resort fees, super clear pricing.”</h3>
+            <p>Loved seeing the exact total with breakfast included before confirming. Already planning our return trip. — Sarah M., Australia</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-sticky">
+    <div>
+      <div style="font-size:12px;color:#b8c4c7;">Direct Rate From</div>
+      <strong id="stickyRate" style="font-size:16px;">$245 / night • Free Breakfast</strong>
+    </div>
+    <button type="button" class="btn btn-terracotta" style="padding:9px 16px;" onclick="openBookingModal()">Book Direct</button>
+  </div>
+
+  <!-- Interactive Reservation Modal -->
+  <div id="bookingModal" class="modal-backdrop" onclick="if(event.target===this) closeBookingModal()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Direct Reservation Request</h3>
+        <button type="button" onclick="closeBookingModal()" style="border:none;background:none;font-size:22px;cursor:pointer;">×</button>
+      </div>
+      <div class="demo-disclaimer">
+        💡 <strong>Interactive Demo Mode:</strong> This shows how guests can request a direct booking on your redesigned hotel website with zero commission fees.
+      </div>
+      <div id="modalSummary" class="summary-box"></div>
+      <form id="demoBookForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label>Guest Name</label>
+          <input id="guestName" type="text" placeholder="e.g. Alex Morgan" required />
+        </div>
+        <div class="field">
+          <label>Email or WhatsApp</label>
+          <input id="guestContact" type="text" placeholder="alex@example.com" required />
+        </div>
+        <button type="submit" class="btn btn-ocean" style="width:100%;">Confirm Instant Inquiry</button>
+      </form>
+      <div id="demoSuccess" style="display:none;margin-top:14px;padding:14px;background:#e6f6ef;color:#115e43;border-radius:10px;font-size:14px;font-weight:600;"></div>
+    </div>
+  </div>
+
+  <script>
+    const SUITES = {
+      ocean: {
+        name: "Oceanfront Pool Villa",
+        tag: "Most Booked • Private Infinity Pool",
+        visual: "v-ocean",
+        rate: 245,
+        ota: 289,
+        specs: ["92 m² Indoor/Outdoor", "King Bed", "Private Saltwater Pool", "Direct Beach Path"],
+        desc: "Steps from the shoreline with floor-to-ceiling teak glass doors, sunken sunset deck, and unobstructed sea views.",
+        amenities: ["Private 8m plunge pool", "Floating breakfast option", "High-speed fiber Wi-Fi", "Outdoor rain shower", "Espresso & minibar", "Complimentary transfer"]
+      },
+      garden: {
+        name: "Garden Canopy Suite",
+        tag: "Quiet Retreat • Tropical Courtyard",
+        visual: "v-garden",
+        rate: 165,
+        ota: 195,
+        specs: ["64 m² Suite", "King or Twin", "Private Terrace", "Lush Palm View"],
+        desc: "Tucked beneath frangipani trees for peaceful rest, featuring handmade linen bedding and an open-air stone soaking tub.",
+        amenities: ["Outdoor soaking tub", "Daily breakfast for 2", "High-speed fiber Wi-Fi", "Yoga mats & beach bag", "Organic bath botanicals", "Late checkout (subject to avail.)"]
+      },
+      cliff: {
+        name: "Cliffside Horizon Loft",
+        tag: "Signature Panoramic View",
+        visual: "v-cliff",
+        rate: 295,
+        ota: 348,
+        specs: ["118 m² Two-Level", "2 Guests / Couples", "180° Sunset Deck", "Heated Plunge Pool"],
+        desc: "Elevated above the bay for sweeping sunset panoramas, complete with private dining pergola and curated wine fridge.",
+        amenities: ["180° panoramic sea deck", "Welcome sunset champagne", "Private butler via WhatsApp", "Free airport/pier transfer", "Sonos sound system", "In-villa spa menu"]
+      }
+    };
+
+    let activeSuite = "ocean";
+
+    function selectSuite(key) {
+      activeSuite = key;
+      const s = SUITES[key];
+      document.getElementById("suiteSelect").value = key;
+      document.getElementById("suiteVisual").className = "suite-visual " + s.visual;
+      document.getElementById("suiteTag").textContent = s.tag;
+      document.getElementById("suiteSpecs").innerHTML = s.specs.map((x) => `<span>• ${x}</span>`).join("");
+      document.getElementById("suiteName").textContent = s.name;
+      document.getElementById("suiteDesc").textContent = s.desc;
+      document.getElementById("suitePrice").textContent = `$${s.rate} / night`;
+      document.getElementById("suiteOta").textContent = `OTA: $${s.ota}`;
+      document.getElementById("suiteAmenities").innerHTML = s.amenities.map((a) => `<li>${a}</li>`).join("");
+      document.querySelectorAll(".suite-tab").forEach((b) => b.classList.toggle("active", b.dataset.suite === key));
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const key = document.getElementById("suiteSelect").value;
+      activeSuite = key;
+      const s = SUITES[key];
+      const nights = Number(document.getElementById("nightsSelect").value);
+      const guests = document.getElementById("guestsSelect").value;
+      const total = s.rate * nights;
+      const otaTotal = s.ota * nights;
+      const saved = otaTotal - total;
+      document.getElementById("estimateRibbon").innerHTML =
+        `<span>Direct Total (${nights} nights, ${guests}): <strong>$${total.toLocaleString()}</strong> (Breakfast included)</span>` +
+        `<span>You save <strong>$${saved}</strong> vs OTA sites!</span>`;
+      document.getElementById("stickyRate").textContent = `$${s.rate} / night • ${s.name}`;
+    }
+
+    function bookSelectedSuite() {
+      document.getElementById("suiteSelect").value = activeSuite;
+      updateEstimate();
+      openBookingModal();
+    }
+
+    function openBookingModal() {
+      const key = document.getElementById("suiteSelect").value;
+      const s = SUITES[key];
+      const nights = Number(document.getElementById("nightsSelect").value);
+      const guests = document.getElementById("guestsSelect").value;
+      const date = document.getElementById("checkinInput").value || "Flexible dates";
+      const total = s.rate * nights;
+      document.getElementById("modalSummary").innerHTML =
+        `<strong>${s.name}</strong><br>` +
+        `Check-in: ${date} • ${nights} nights • ${guests}<br>` +
+        `Direct Price: <strong style="color:var(--ocean);">$${total.toLocaleString()} USD</strong> (Free Breakfast + Transfer)`;
+      document.getElementById("demoSuccess").style.display = "none";
+      document.getElementById("demoBookForm").style.display = "flex";
+      document.getElementById("bookingModal").classList.add("open");
+    }
+
+    function closeBookingModal() {
+      document.getElementById("bookingModal").classList.remove("open");
+    }
+
+    document.getElementById("demoBookForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      document.getElementById("demoBookForm").style.display = "none";
+      const box = document.getElementById("demoSuccess");
+      box.style.display = "block";
+      box.innerHTML = `✅ Thank you, ${name}! In a live resort site, this inquiry goes straight to your reservation inbox / WhatsApp with zero OTA commission.<br><br><a href="../index.html#contact" style="text-decoration:underline;color:#0e4f5c;">Request a free custom homepage preview for your own property →</a>`;
+    });
+
+    const d = new Date(Date.now() + 14 * 86400000);
+    document.getElementById("checkinInput").value = d.toISOString().split("T")[0];
+    selectSuite("ocean");
+  </script>
+</body>
+</html>

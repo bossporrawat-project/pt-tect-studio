@@ -211,6 +211,7 @@
           <select id="langMode">
             <option value="th">🇹🇭 ไทย (THB ฿)</option>
             <option value="en">🌍 English (USD $)</option>
+            <option value="eur">🇪🇺 English (EUR €)</option>
           </select>
         </div>
       </div>
@@ -218,12 +219,12 @@
       <div class="group">
         <label>เลือกแพ็กเกจด่วน (1 คลิก)</label>
         <div class="preset-grid">
-          <button type="button" class="preset-btn" onclick="applyPreset('A1')">A1 Starter Redesign<br>2,500 ฿ / $199</button>
-          <button type="button" class="preset-btn" onclick="applyPreset('D1')">D1 Speed &amp; SEO<br>1,900 ฿ / $149</button>
-          <button type="button" class="preset-btn" onclick="applyPreset('C1')">C1 Combo ⭐<br>3,900 ฿ / $299</button>
-          <button type="button" class="preset-btn" onclick="applyPreset('A2')">A2 Business 3–5p<br>4,900 ฿ / $349</button>
-          <button type="button" class="preset-btn" onclick="applyPreset('D2')">D2 Full Speed+SEO<br>3,500 ฿ / $249</button>
-          <button type="button" class="preset-btn" onclick="applyPreset('M1')">M1 Monthly Care<br>990 ฿ / $79</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('A1')">A1 Starter Redesign<br>2,500 ฿ / $199 / €199</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('D1')">D1 Speed &amp; SEO<br>1,900 ฿ / $149 / €149</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('C1')">C1 Combo ⭐<br>3,900 ฿ / $299 / €299</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('A2')">A2 Business 3–5p<br>4,900 ฿ / $349 / €349</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('D2')">D2 Full Speed+SEO<br>3,500 ฿ / $249 / €249</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('M1')">M1 Monthly Care<br>990 ฿ / $79 / €79</button>
         </div>
       </div>
 
@@ -240,7 +241,7 @@
 
       <div class="group">
         <label>ชื่อผู้ให้บริการ (เก็บเฉพาะในเครื่องคุณ)</label>
-        <input id="issuerName" type="text" placeholder="เช่น นาย ปรวรรษ ธีรภากร" />
+        <input id="issuerName" type="text" placeholder="เช่น ชื่อ-นามสกุลผู้รับเงิน (เก็บเฉพาะในเครื่องคุณ)" />
       </div>
 
       <div class="group">
@@ -418,12 +419,14 @@
     function fmt(val, lang) {
       const num = Number(val || 0);
       if (lang === "th") return num.toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " บาท";
+      if (lang === "eur") return "€" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " EUR";
       return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USD";
     }
 
     function render() {
       const docType = document.getElementById("docType").value;
       const lang = document.getElementById("langMode").value;
+      const uiLang = lang === "th" ? "th" : "en";
       const issuerName = document.getElementById("issuerName").value.trim() || "P.T. Tect Studio";
       localStorage.setItem("ptt_issuer_name", issuerName);
 
@@ -444,15 +447,15 @@
         en: { "50_dep": "50% Deposit", "50_final": "50% Final Balance", "100_full": "100% Full Payment" }
       };
 
-      document.getElementById("outDocTitle").textContent = titles[lang][docType][0];
-      document.getElementById("outDocSub").textContent = titles[lang][docType][1];
-      document.getElementById("outBadge").textContent = titles[lang][docType][2];
+      document.getElementById("outDocTitle").textContent = titles[uiLang][docType][0];
+      document.getElementById("outDocSub").textContent = titles[uiLang][docType][1];
+      document.getElementById("outBadge").textContent = titles[uiLang][docType][2];
       document.getElementById("outDocNo").textContent = document.getElementById("docNo").value;
       document.getElementById("outDocDate").textContent = document.getElementById("docDate").value;
-      document.getElementById("outStage").textContent = stageLabels[lang][stage];
+      document.getElementById("outStage").textContent = stageLabels[uiLang][stage];
       document.getElementById("outClientName").textContent = document.getElementById("clientName").value || "-";
       document.getElementById("outClientInfo").textContent = document.getElementById("clientInfo").value || "";
-      document.getElementById("outItemName").textContent = document.getElementById("itemName").value + " (" + stageLabels[lang][stage] + ")";
+      document.getElementById("outItemName").textContent = document.getElementById("itemName").value + " (" + stageLabels[uiLang][stage] + ")";
       document.getElementById("outItemDesc").textContent = document.getElementById("itemDesc").value;
       document.getElementById("outLineAmount").textContent = fmt(subTotal, lang);
       document.getElementById("outFullVal").textContent = fmt(fullPrice, lang);
@@ -483,6 +486,7 @@
              <div class="qr-wrap"><img src="${savedQr}" alt="Merchant QR" /><div style="font-size:12px;color:#555;">รองรับ PromptPay และบัตรเครดิต/เดบิต<br/><br/>2. หรือจ้างผ่าน Fastwork:<br/><b>fastwork.co/user/p.t._tect_studio</b></div></div>`
           : `<h4>ช่องทางการชำระเงิน</h4><div>1. จ้างผ่านตัวกลาง Fastwork: <b>fastwork.co/user/p.t._tect_studio</b><br/>2. ชำระผ่าน Thai QR Payment (แนบรูป QR จากเมนูซ้ายมือ 1 ครั้งเพื่อแสดงตรงนี้)</div>`;
       } else {
+        const curCode = lang === "eur" ? "EUR" : "USD";
         document.getElementById("issuerSub").textContent = "Independent Web Redesign, Speed & SEO Studio";
         document.getElementById("issuerMeta").innerHTML = `Provider: ${issuerName} (Independent Sole Proprietor, Thailand)<br/>Email: pttect.studio@gmail.com | Portfolio: bossporrawat-project.github.io/pt-tect-studio`;
         document.getElementById("lblNo").textContent = "Doc No:";
@@ -492,11 +496,11 @@
         document.getElementById("lblFullVal").textContent = "Total Project Value:";
         document.getElementById("lblSub").textContent = "Current Milestone:";
         document.getElementById("lblNet").textContent = docType === "receipt" ? "Total Paid:" : "Amount Due:";
-        document.getElementById("outTaxNote").textContent = "* Sole proprietor studio based in Thailand (Non-VAT registered). Payment via PayPal Invoice.";
+        document.getElementById("outTaxNote").textContent = `* Sole proprietor studio based in Thailand (Non-VAT registered). Payment accepted in ${curCode} via PayPal Invoice or Wise.`;
         document.getElementById("signName").textContent = issuerName;
         document.getElementById("signRole").textContent = "Founder, P.T. Tect Studio";
         document.getElementById("footerNote").innerHTML = "Thank you for choosing P.T. Tect Studio.<br/>Questions? Email pttect.studio@gmail.com";
-        document.getElementById("payBox").innerHTML = `<h4>Payment Method (International)</h4><div><b>PayPal Invoice</b> — Pay securely with Credit/Debit Card or PayPal balance.</div>`;
+        document.getElementById("payBox").innerHTML = `<h4>Payment Methods (${curCode})</h4><div>1. <b>PayPal Invoice</b> — Pay securely with Credit/Debit Card or PayPal.<br/>2. <b>Wise Bank Transfer</b> — Low-fee direct transfer in ${curCode} (bank details sent upon confirmation).</div>`;
       }
     }
 
@@ -504,8 +508,9 @@
     ["docType","langMode","docNo","docDate","issuerName","clientName","clientInfo","itemName","itemDesc","fullPrice","payStage","whtToggle"]
       .forEach((id) => document.getElementById(id).addEventListener("input", render));
     document.getElementById("langMode").addEventListener("change", () => {
-      if (document.getElementById("langMode").value === "en" && Number(document.getElementById("fullPrice").value) > 1000) applyPreset("C1");
-      else if (document.getElementById("langMode").value === "th" && Number(document.getElementById("fullPrice").value) < 500) applyPreset("C1");
+      const m = document.getElementById("langMode").value;
+      if (m !== "th" && Number(document.getElementById("fullPrice").value) > 1000) applyPreset("C1");
+      else if (m === "th" && Number(document.getElementById("fullPrice").value) < 500) applyPreset("C1");
       else render();
     });
     render();
