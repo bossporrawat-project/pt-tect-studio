@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P.T. Tect Studio — Digital Templates &amp; Free Business Tools</title>
+  <meta name="description" content="Ready-to-use website templates, Thai freelance invoice/WHT PDF kit, and Google Maps review QR generator by P.T. Tect Studio. One-time purchase, zero monthly fees." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .store-hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border-hairline); }
+    .store-hero h1 {
+      font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.14; margin: 0 0 14px; letter-spacing: -0.02em;
+    }
+    .store-hero p.lead { max-width: 640px; font-size: 17px; color: var(--text-secondary); margin: 0; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .product-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: var(--shadow-card);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .product-card.featured { border: 2px solid var(--accent-teal); }
+    .product-badge {
+      display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; padding: 4px 10px; border-radius: 6px;
+      background: var(--accent-teal-soft); color: var(--accent-teal); margin-bottom: 12px;
+    }
+    .product-card.featured .product-badge { background: var(--accent-terracotta-soft); color: var(--accent-terracotta); }
+    .product-card h2 { font-family: var(--font-serif); font-size: 22px; margin: 0 0 8px; line-height: 1.25; }
+    .product-desc { font-size: 14.5px; color: var(--text-secondary); margin: 0 0 16px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+    .price-main { font-family: var(--font-serif); font-size: 32px; font-weight: 600; color: var(--accent-teal); }
+    .price-sub { font-size: 13px; color: var(--text-muted); }
+    .card-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+    .card-btns .btn { width: 100%; }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .tool-card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md); padding: 24px; display: flex;
+      justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .tool-card h3 { font-family: var(--font-serif); font-size: 20px; margin: 0 0 6px; }
+    .tool-card p { margin: 0; font-size: 14px; color: var(--text-secondary); max-width: 420px; }
+    .free-pill {
+      display: inline-block; font-size: 11px; font-weight: 700; color: #116b4f;
+      background: #e3f7ef; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .product-grid, .tools-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">PT</span>
+        <span class="brand-text">
+          <span class="brand-name">P.T. Tect Studio</span>
+          <span class="brand-sub" data-i18n="brandSub">Templates &amp; Free Tools</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Store Navigation">
+        <a href="index.html" data-i18n="navHome">Portfolio</a>
+        <a href="#templates" data-i18n="navTemplates">Digital Templates</a>
+        <a href="#free-tools" data-i18n="navTools">Free Tools</a>
+        <a href="index.html#contact" data-i18n="navCustom">Custom Work</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="th">ไทย</button>
+        </div>
+        <a href="https://fastwork.co/user/p.t._tect_studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta">Fastwork ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="store-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="heroEyebrow">Digital Templates &amp; Micro-Tools • Zero Monthly Fees</p>
+        <h1 data-i18n="heroTitle">เทมเพลตพร้อมใช้และเครื่องมือธุรกิจ ซื้อครั้งเดียวใช้ได้ตลอด</h1>
+        <p class="lead" data-i18n="heroLead">
+          รวมชุดเทมเพลตเว็บไซต์และเครื่องมือออกเอกสารที่ออกแบบมาให้เบา โหลดไว แก้ไขง่าย และไม่ต้องเสียค่ารายเดือน พร้อมเครื่องมือฟรีสำหรับฟรีแลนซ์และเจ้าของธุรกิจ
+        </p>
+      </div>
+    </section>
+
+    <section id="templates" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="prodEyebrow">Ready-to-Use Digital Packs</p>
+          <h2 data-i18n="prodTitle">ชุดไฟล์พร้อมใช้งานจริง (แก้ไขและนำไปใช้ได้ทันที)</h2>
+        </div>
+
+        <div class="product-grid">
+          <!-- Product 1 -->
+          <article class="product-card">
+            <div>
+              <span class="product-badge" data-i18n="p1Badge">Freelance &amp; SME Essential</span>
+              <h2 data-i18n="p1Title">Thai Freelance Invoice, Receipt &amp; 3% WHT PDF Kit</h2>
+              <p class="product-desc" data-i18n="p1Desc">
+                ไฟล์เว็บออกใบเสนอราคา / ใบแจ้งหนี้ / ใบเสร็จรับเงิน PDF รองรับ 3 สกุลเงิน (THB / USD / EUR) คำนวณมัดจำ 50% และหัก ณ ที่จ่าย 3% อัตโนมัติ พร้อมแนบ Thai QR ในเครื่อง
+              </p>
+              <div class="price-row">
+                <span class="price-main" data-i18n="p1Price">199 ฿</span>
+                <span class="price-sub" data-i18n="oneTime">จ่ายครั้งเดียว • ใช้ได้ตลอด</span>
+              </div>
+              <ul id="p1List" class="feature-list"></ul>
+            </div>
+            <div class="card-btns">
+              <a href="invoice.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="tryPreview">ทดลองใช้งานจริง ↗</a>
+              <a id="buyP1" href="#" class="btn btn-primary btn-sm" data-i18n="buyBtn">สั่งซื้อชุดไฟล์ (รับลิงก์ดาวน์โหลด)</a>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card featured">
+            <div>
+              <span class="product-badge" data-i18n="p2Badge">Best Value • 3-in-1 Bundle</span>
+              <h2 data-i18n="p2Title">3-Industry High-Conversion Website Template Bundle</h2>
+              <p class="product-desc" data-i18n="p2Desc">
+                ครบ 3 ธีมเว็บไซต์ธุรกิจ (รีสอร์ทพูลวิลล่า, คลินิกทันตกรรม, ธุรกิจช่าง/บริการ) โค้ด HTML/CSS/JS แท้ โหลดไวระดับ 95+ พร้อมระบบจองตรงและเครื่องคำนวณราคาในตัว
+              </p>
+              <div class="price-row">
+                <span class="price-main" data-i18n="p2Price">490 ฿</span>
+                <span class="price-sub" data-i18n="oneTime">จ่ายครั้งเดียว • ใช้ได้ตลอด</span>
+              </div>
+              <ul id="p2List" class="feature-list"></ul>
+            </div>
+            <div class="card-btns">
+              <a href="demos/resort.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="viewDemo1">ดูเดโมจริงทั้ง 3 ธีม ↗</a>
+              <a id="buyP2" href="#" class="btn btn-terracotta btn-sm" data-i18n="buyBtn">สั่งซื้อชุดไฟล์ (รับลิงก์ดาวน์โหลด)</a>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card">
+            <div>
+              <span class="product-badge" data-i18n="p3Badge">Local SEO &amp; Shops</span>
+              <h2 data-i18n="p3Title">Google Maps 5-Star Review QR Poster Kit</h2>
+              <p class="product-desc" data-i18n="p3Desc">
+                เครื่องมือสร้างป้ายตั้งโต๊ะ QR ขอรีวิว Google Maps (Save as PDF) ปรับชื่อร้าน สีแบรนด์ และโปรโมชันได้ไม่จำกัด เหมาะสำหรับร้านค้า คาเฟ่ คลินิก หรือฟรีแลนซ์สาย Local SEO
+              </p>
+              <div class="price-row">
+                <span class="price-main" data-i18n="p3Price">199 ฿</span>
+                <span class="price-sub" data-i18n="oneTime">จ่ายครั้งเดียว • ใช้ได้ตลอด</span>
+              </div>
+              <ul id="p3List" class="feature-list"></ul>
+            </div>
+            <div class="card-btns">
+              <a href="demos/review-qr-kit.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="tryPreview">ทดลองใช้งานจริง ↗</a>
+              <a id="buyP3" href="#" class="btn btn-primary btn-sm" data-i18n="buyBtn">สั่งซื้อชุดไฟล์ (รับลิงก์ดาวน์โหลด)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-tools" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="toolsEyebrow">Free Online Business Tools</p>
+          <h2 data-i18n="toolsTitle">เครื่องมือฟรีสำหรับฟรีแลนซ์และเจ้าของธุรกิจ</h2>
+        </div>
+
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div>
+              <span class="free-pill">FREE TOOL • 100% ฟรี</span>
+              <h3 data-i18n="t1Title">เครื่องคำนวณภาษีหัก ณ ที่จ่าย 3% &amp; ยอดโอนสุทธิ</h3>
+              <p data-i18n="t1Desc">คำนวณยอดหัก ณ ที่จ่าย (1%, 2%, 3%, 5%), VAT 7% และคำนวณย้อนกลับเมื่อต้องการรับเงินสุทธิตามเป้า พร้อมตารางสรุปสำหรับออกใบ 50 ทวิ</p>
+            </div>
+            <a href="tools/wht-calculator.html" class="btn btn-primary btn-sm" data-i18n="openTool">เปิดใช้งานฟรี →</a>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <span class="free-pill">LIVE SAAS PROJECT</span>
+              <h3 data-i18n="t2Title">SRT Seat Finder — ค้นหาวันว่างตั๋วรถไฟ รฟท.</h3>
+              <p data-i18n="t2Desc">เว็บแอปและ REST API สแกนหาวันที่มีที่นั่งว่างของรถไฟไทย (D-Ticket) โดยไม่ต้องกดเช็กทีละวัน พัฒนาโดยทีมงาน P.T. Tect Studio</p>
+            </div>
+            <a href="https://srt-seat-finder.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" data-i18n="openApp">เปิดเว็บแอป ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 P.T. Tect Studio • Digital Templates, Automation &amp; Web Performance</div>
+      <div>
+        <a href="index.html">Portfolio</a> &nbsp;•&nbsp;
+        <a href="mailto:pttect.studio@gmail.com">pttect.studio@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORE = {
+      th: {
+        brandSub: "เทมเพลต & เครื่องมือฟรี",
+        navHome: "หน้าพอร์ตหลัก",
+        navTemplates: "เทมเพลตพร้อมใช้",
+        navTools: "เครื่องมือฟรี",
+        navCustom: "จ้างทำระบบเฉพาะทาง",
+        heroEyebrow: "Digital Templates & Micro-Tools • ซื้อครั้งเดียว ไม่มีรายเดือน",
+        heroTitle: "เทมเพลตพร้อมใช้และเครื่องมือธุรกิจ ซื้อครั้งเดียวใช้ได้ตลอด",
+        heroLead: "รวมชุดเทมเพลตเว็บไซต์และเครื่องมือออกเอกสารที่ออกแบบมาให้เบา โหลดไว แก้ไขง่าย และไม่ต้องเสียค่ารายเดือน พร้อมเครื่องมือฟรีสำหรับฟรีแลนซ์และเจ้าของธุรกิจ",
+        prodEyebrow: "ชุดสินค้าดิจิทัลพร้อมใช้",
+        prodTitle: "ดาวน์โหลดไฟล์ไปปรับใช้กับธุรกิจของคุณได้ทันที",
+        oneTime: "จ่ายครั้งเดียว • ใช้ได้ตลอด",
+        tryPreview: "ทดลองใช้งานจริง ↗",
+        viewDemo1: "ดูเดโมจริงทั้ง 3 ธีม ↗",
+        buyBtn: "สั่งซื้อชุดไฟล์ทางอีเมล / Thai QR",
+        p1Badge: "แนะนำสำหรับฟรีแลนซ์ไทย",
+        p1Title: "ชุดออกใบเสนอราคา / ใบเสร็จ + หัก ณ ที่จ่าย 3% (PDF Kit)",
+        p1Desc: "ไฟล์เว็บออกเอกสาร PDF รองรับ THB / USD / EUR คำนวณมัดจำ 50% และหัก ณ ที่จ่าย 3% อัตโนมัติ พร้อมแนบ Thai QR เก็บในเครื่องส่วนตัว 100%",
+        p1Price: "199 ฿",
+        p1List: ["ใช้ได้ทั้งในคอม iPad และมือถือ ไม่ต้องลงโปรแกรม", "ออกใบเสนอราคา / ใบแจ้งหนี้ / ใบเสร็จได้ในหน้าเดียว", "รองรับ 3 สกุลเงิน THB, USD, EUR + คู่มือภาษาไทย"],
+        p2Badge: "คุ้มสุด • ครบ 3 ธุรกิจ",
+        p2Title: "ชุดเทมเพลตเว็บ 3 ธุรกิจ (รีสอร์ท / คลินิก / ช่างบริการ)",
+        p2Desc: "โค้ด HTML/CSS/JS แท้ โหลดไวระดับ 95+ พร้อมระบบจองตรง, ตารางบริการคลินิก และเครื่องคำนวณราคาประเมินในตัว โฮสต์ฟรีบน GitHub Pages / Netlify ได้ทันที",
+        p2Price: "490 ฿",
+        p2List: ["ได้ครบ 3 ธีมพร้อมโค้ดสะอาด แก้ข้อความได้ใน 10 นาที", "มีฟีเจอร์ Interactive พร้อมใช้ในตัว ไม่ต้องพึ่งปลั๊กอิน", "รองรับมือถือ 100% + ใช้กับงานลูกค้าได้"],
+        p3Badge: "สายร้านค้า & Local SEO",
+        p3Title: "ชุดสร้างป้ายตั้งโต๊ะ QR ขอรีวิว 5 ดาว Google Maps",
+        p3Desc: "ปรับชื่อร้าน ลิงก์ Google Review สีแบรนด์ และโปรโมชันได้ไม่จำกัด กด Save as PDF ปริ้นต์ตั้งเคาน์เตอร์เพิ่มรีวิวจริงได้ทันที",
+        p3Price: "199 ฿",
+        p3List: ["สร้างป้าย QR ได้ไม่จำกัดจำนวนร้าน", "เลือกธีมสีได้ 5 โทน พร้อมจัดหน้าพร้อมปริ้นต์", "เหมาะทั้งเจ้าของร้านและฟรีแลนซ์รับทำ Local SEO"],
+        toolsEyebrow: "เครื่องมือออนไลน์ใช้งานฟรี",
+        toolsTitle: "เครื่องมือฟรีสำหรับฟรีแลนซ์และเจ้าของธุรกิจ",
+        t1Title: "เครื่องคำนวณภาษีหัก ณ ที่จ่าย 3% & ยอดโอนสุทธิ",
+        t1Desc: "คำนวณยอดหัก ณ ที่จ่าย (1%, 2%, 3%, 5%), VAT 7% และคำนวณย้อนกลับเมื่อต้องการรับเงินสุทธิตามเป้า พร้อมสรุปตัวเลขสำหรับออกใบ 50 ทวิ",
+        t2Title: "SRT Seat Finder — ค้นหาวันว่างตั๋วรถไฟ รฟท.",
+        t2Desc: "เว็บแอปและ REST API สแกนหาวันที่มีที่นั่งว่างของรถไฟไทย (D-Ticket) โดยไม่ต้องกดเช็กทีละวัน พัฒนาโดย P.T. Tect Studio",
+        openTool: "เปิดใช้งานฟรี →",
+        openApp: "เปิดเว็บแอป ↗"
+      },
+      en: {
+        brandSub: "Templates & Free Tools",
+        navHome: "Portfolio",
+        navTemplates: "Digital Templates",
+        navTools: "Free Tools",
+        navCustom: "Custom Work",
+        heroEyebrow: "Digital Templates & Micro-Tools • Zero Monthly Fees",
+        heroTitle: "Clean, fast templates & business tools — pay once, use forever.",
+        heroLead: "Lightweight HTML/CSS/JS templates and practical PDF tools built for speed, easy customization, and zero subscription bloat.",
+        prodEyebrow: "Ready-to-Use Digital Packs",
+        prodTitle: "Instant-launch files for freelancers, agencies & small businesses",
+        oneTime: "One-time • Lifetime use",
+        tryPreview: "Try Live Preview ↗",
+        viewDemo1: "Open Live Demo ↗",
+        buyBtn: "Order Pack (Email / PayPal / QR)",
+        p1Badge: "Freelance & SME Essential",
+        p1Title: "Invoice, Receipt & 3% WHT PDF Generator Kit",
+        p1Desc: "Self-contained HTML tool generating clean PDF quotations, invoices, and receipts in USD, EUR & THB with 50/50 milestones and local QR storage.",
+        p1Price: "$9",
+        p1List: ["Runs locally in any browser — zero server needed", "Supports Quotation, Invoice & Receipt in USD / EUR / THB", "100% private localStorage + clean print-to-PDF layout"],
+        p2Badge: "Best Value • 3-in-1 Bundle",
+        p2Title: "3-Industry High-Conversion Website Template Bundle",
+        p2Desc: "Includes Boutique Resort (booking widget), Dental Clinic (slot picker), and Roofing/Trades (instant quote calculator). Pure lightweight HTML/CSS/JS.",
+        p2Price: "$19",
+        p2List: ["3 complete responsive templates ready to deploy free", "Interactive calculators & modals built in (zero dependencies)", "Commercial license for client projects included"],
+        p3Badge: "Local SEO & Shops",
+        p3Title: "Google Maps 5-Star Review QR Poster Generator",
+        p3Desc: "Generate unlimited printable PDF tabletop QR review signs for cafes, clinics, hotels, or Local SEO clients in seconds.",
+        p3Price: "$7",
+        p3List: ["Create unlimited custom-branded QR review posters", "5 curated brand palettes + crisp print-to-PDF layout", "Ideal add-on for Local SEO freelancers & agencies"],
+        toolsEyebrow: "Free Online Tools",
+        toolsTitle: "Free utilities built by P.T. Tect Studio",
+        t1Title: "Thai Withholding Tax (3% WHT) & Net Payout Calculator",
+        t1Desc: "Instantly calculate 1%–5% WHT, 7% VAT, and reverse gross-up amounts for Thai freelancers and SMEs.",
+        t2Title: "SRT Seat Finder — Thailand Train Availability & API",
+        t2Desc: "Web app and REST API scanning available Thailand Railway (D-Ticket) seats across date ranges.",
+        openTool: "Open Free Tool →",
+        openApp: "Open Web App ↗"
+      }
+    };
+
+    let lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "th";
+
+    function applyLang(l) {
+      lang = l;
+      const t = STORE[l];
+      document.documentElement.lang = l;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+      });
+      ["p1List","p2List","p3List"].forEach((id) => {
+        document.getElementById(id).innerHTML = t[id].map((x) => `<li><span class="check">✓</span><span>${x}</span></li>`).join("");
+      });
+      const mail = (prod, price) =>
+        `mailto:pttect.studio@gmail.com?subject=${encodeURIComponent(`[Template Order] ${prod} (${price})`)}&body=${encodeURIComponent(`Hi P.T. Tect Studio,\n\nI would like to purchase: ${prod} (${price}).\nPlease reply with the payment details (Thai QR / PayPal / Wise) and download link.\n`)}`;
+      document.getElementById("buyP1").href = mail(t.p1Title, t.p1Price);
+      document.getElementById("buyP2").href = mail(t.p2Title, t.p2Price);
+      document.getElementById("buyP3").href = mail(t.p3Title, t.p3Price);
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    applyLang(lang);
+  </script>
+</body>
+</html>
