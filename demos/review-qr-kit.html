@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>P.T. Tect Studio — เครื่องมือสร้างป้าย QR ขอรีวิว Google Maps (PDF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --ink: #151b1d;
+      --teal: #0f4c5c;
+      --accent: #b8522a;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .layout { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+    .panel {
+      background: #14191b; color: #f5f2eb; padding: 24px 20px; overflow-y: auto;
+    }
+    .panel h1 { font-size: 18px; margin: 0 0 6px; }
+    .panel p.sub { font-size: 12.5px; color: #9aa7ac; margin: 0 0 18px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #c7d1d5; margin-bottom: 5px; }
+    .panel input, .panel select, .panel textarea {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.07);
+      color: #fff; font-family: inherit; font-size: 13.5px;
+    }
+    .panel select option { color: #151b1d; }
+    .btn-print {
+      width: 100%; padding: 12px; border: none; border-radius: 9px;
+      background: var(--accent); color: #fff; font-family: inherit;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .btn-print:hover { background: #9b4320; }
+    .hint { font-size: 11.5px; color: #9aa7ac; margin-top: 12px; line-height: 1.55; }
+
+    .stage { display: flex; justify-content: center; align-items: center; padding: 32px; }
+    .poster {
+      width: 440px; max-width: 100%; background: #fff; border-radius: 24px;
+      box-shadow: 0 22px 54px rgba(15, 25, 30, 0.14);
+      overflow: hidden; border: 1px solid rgba(21,27,29,0.08);
+      text-align: center;
+    }
+    .poster-top {
+      background: var(--theme, #0f4c5c); color: #fff; padding: 30px 28px 26px;
+    }
+    .google-pill {
+      display: inline-block; background: rgba(255,255,255,0.16);
+      padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.04em; margin-bottom: 12px;
+    }
+    .shop-name {
+      font-family: "Fraunces", "Noto Sans Thai", serif;
+      font-size: 26px; font-weight: 700; line-height: 1.25; margin: 0 0 6px;
+    }
+    .shop-sub { font-size: 14px; opacity: 0.9; margin: 0; }
+    .poster-body { padding: 28px 28px 26px; }
+    .stars { font-size: 30px; color: var(--gold); letter-spacing: 6px; margin-bottom: 8px; }
+    .headline { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: var(--ink); }
+    .desc { font-size: 14px; color: #546066; margin: 0 0 20px; }
+    .qr-frame {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 16px; border-radius: 18px; background: #faf8f4;
+      border: 2px dashed rgba(15, 76, 92, 0.25); margin-bottom: 16px;
+    }
+    .qr-frame img { width: 210px; height: 210px; border-radius: 8px; background: #fff; }
+    .scan-cta {
+      margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--theme, #0f4c5c);
+    }
+    .perk-box {
+      background: #fdf3ec; color: #9a3f1a; border-radius: 10px;
+      padding: 10px 14px; font-size: 13px; font-weight: 600; margin-top: 6px;
+    }
+    .poster-foot {
+      border-top: 1px solid #ece8e0; padding: 12px 20px;
+      font-size: 11px; color: #8c969b;
+    }
+
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: #fff; }
+      .panel { display: none !important; }
+      .layout { display: block; }
+      .stage { padding: 0; }
+      .poster { box-shadow: none; margin: 0 auto; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <h1>⭐ สร้างป้าย QR ขอรีวิว Google</h1>
+      <p class="sub">เครื่องมือแถมงาน Local SEO / Google Maps ของ P.T. Tect Studio</p>
+
+      <div class="field">
+        <label>ชื่อร้าน / ธุรกิจของลูกค้า</label>
+        <input id="shopName" type="text" value="Sairee Cove Cafe & Resort" />
+      </div>
+      <div class="field">
+        <label>คำโปรยใต้ชื่อร้าน</label>
+        <input id="shopSub" type="text" value="ขอบคุณที่แวะมาใช้บริการครับ" />
+      </div>
+      <div class="field">
+        <label>ลิงก์รีวิว Google Maps (จากหน้า GBP)</label>
+        <input id="reviewUrl" type="url" value="https://g.page/r/example-review-link/review" />
+      </div>
+      <div class="field">
+        <label>หัวข้อเชิญชวน</label>
+        <input id="headline" type="text" value="ประทับใจบริการของเราไหมครับ?" />
+      </div>
+      <div class="field">
+        <label>ข้อความสั้น ๆ</label>
+        <textarea id="desc" rows="2">สแกน QR Code เพื่อเขียนรีวิว 5 ดาวบน Google Maps ใช้เวลาไม่ถึง 30 วินาที ทุกคำติชมมีค่ากับทีมงานมากครับ</textarea>
+      </div>
+      <div class="field">
+        <label>ข้อความของแถม / คำขอบคุณ (เว้นว่างได้)</label>
+        <input id="perk" type="text" value="🎁 แสดงหน้ารีวิวรับส่วนลดเครื่องดื่ม 10% ทันที!" />
+      </div>
+      <div class="field">
+        <label>ธีมสีแบรนด์</label>
+        <select id="themeColor">
+          <option value="#0f4c5c">Ocean Teal (รีสอร์ท / คลินิก)</option>
+          <option value="#1e3a5f">Classic Navy (ธุรกิจบริการ / ช่าง)</option>
+          <option value="#2c5530">Forest Green (คาเฟ่ / ออร์แกนิก)</option>
+          <option value="#8c3b2b">Warm Terracotta (ร้านอาหาร / เบเกอรี)</option>
+          <option value="#18181b">Minimal Black (พรีเมียม / ซาลอน)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ บันทึกเป็น PDF ส่งลูกค้า</button>
+      <p class="hint">
+        💡 <b>วิธีเอาลิงก์รีวิวจริงของลูกค้า:</b> เข้า Google Business Profile → กดปุ่ม <b>"ขอรีวิว (Ask for reviews)"</b> → ก๊อปลิงก์ `g.page/r/.../review` มาวางในช่องด้านบน แล้วกด Save as PDF ส่งให้ลูกค้าปริ้นต์ตั้งเคาน์เตอร์ได้เลยครับ!
+      </p>
+    </aside>
+
+    <main class="stage">
+      <article class="poster" id="poster">
+        <div class="poster-top">
+          <div class="google-pill">GOOGLE MAPS REVIEW</div>
+          <h2 class="shop-name" id="outName"></h2>
+          <p class="shop-sub" id="outSub"></p>
+        </div>
+        <div class="poster-body">
+          <div class="stars">★★★★★</div>
+          <h3 class="headline" id="outHeadline"></h3>
+          <p class="desc" id="outDesc"></p>
+          <div class="qr-frame">
+            <img id="qrImg" alt="Google Review QR Code" />
+            <div class="scan-cta">📱 สแกนด้วยกล้องมือถือได้เลย</div>
+          </div>
+          <div class="perk-box" id="outPerk"></div>
+        </div>
+        <div class="poster-foot">
+          Thank you for supporting our local business • Google Reviews
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    function render() {
+      const name = document.getElementById("shopName").value.trim() || "ชื่อร้านของคุณ";
+      const sub = document.getElementById("shopSub").value.trim();
+      const url = document.getElementById("reviewUrl").value.trim() || "https://google.com/maps";
+      const headline = document.getElementById("headline").value.trim();
+      const desc = document.getElementById("desc").value.trim();
+      const perk = document.getElementById("perk").value.trim();
+      const color = document.getElementById("themeColor").value;
+
+      document.getElementById("poster").style.setProperty("--theme", color);
+      document.getElementById("outName").textContent = name;
+      document.getElementById("outSub").textContent = sub;
+      document.getElementById("outHeadline").textContent = headline;
+      document.getElementById("outDesc").textContent = desc;
+
+      const perkEl = document.getElementById("outPerk");
+      perkEl.style.display = perk ? "block" : "none";
+      perkEl.textContent = perk;
+
+      document.getElementById("qrImg").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=6&data=" + encodeURIComponent(url);
+    }
+
+    ["shopName","shopSub","reviewUrl","headline","desc","perk","themeColor"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+    render();
+  </script>
+</body>
+</html>
