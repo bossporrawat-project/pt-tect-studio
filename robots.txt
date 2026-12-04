@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /invoice.html
+Disallow: /demos/review-qr-kit.html
+
+Sitemap: https://bossporrawat-project.github.io/pt-tect-studio/sitemap.xml
