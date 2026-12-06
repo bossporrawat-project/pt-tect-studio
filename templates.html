@@ -303,7 +303,11 @@
       });
       const mail = (prod, price) =>
         `mailto:pttect.studio@gmail.com?subject=${encodeURIComponent(`[Template Order] ${prod} (${price})`)}&body=${encodeURIComponent(`Hi P.T. Tect Studio,\n\nI would like to purchase: ${prod} (${price}).\nPlease reply with the payment details (Thai QR / PayPal / Wise) and download link.\n`)}`;
-      document.getElementById("buyP1").href = mail(t.p1Title, t.p1Price);
+      const p1Btn = document.getElementById("buyP1");
+      p1Btn.href = "https://pttect.gumroad.com/l/invoice-pdf-kit";
+      p1Btn.target = "_blank";
+      p1Btn.rel = "noopener noreferrer";
+      p1Btn.textContent = l === "th" ? "ซื้อ & ดาวน์โหลดทันที (Gumroad) ↗" : "Buy & Instant Download ($9) ↗";
       document.getElementById("buyP2").href = mail(t.p2Title, t.p2Price);
       document.getElementById("buyP3").href = mail(t.p3Title, t.p3Price);
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
