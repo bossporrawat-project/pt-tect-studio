@@ -301,15 +301,18 @@
       ["p1List","p2List","p3List"].forEach((id) => {
         document.getElementById(id).innerHTML = t[id].map((x) => `<li><span class="check">✓</span><span>${x}</span></li>`).join("");
       });
-      const mail = (prod, price) =>
-        `mailto:pttect.studio@gmail.com?subject=${encodeURIComponent(`[Template Order] ${prod} (${price})`)}&body=${encodeURIComponent(`Hi P.T. Tect Studio,\n\nI would like to purchase: ${prod} (${price}).\nPlease reply with the payment details (Thai QR / PayPal / Wise) and download link.\n`)}`;
-      const p1Btn = document.getElementById("buyP1");
-      p1Btn.href = "https://pttect.gumroad.com/l/invoice-pdf-kit";
-      p1Btn.target = "_blank";
-      p1Btn.rel = "noopener noreferrer";
-      p1Btn.textContent = l === "th" ? "ซื้อ & ดาวน์โหลดทันที (Gumroad) ↗" : "Buy & Instant Download ($9) ↗";
-      document.getElementById("buyP2").href = mail(t.p2Title, t.p2Price);
-      document.getElementById("buyP3").href = mail(t.p3Title, t.p3Price);
+      const gumroadLinks = {
+        buyP1: { url: "https://pttect.gumroad.com/l/invoice-pdf-kit", th: "ซื้อ & ดาวน์โหลดทันที ($9) ↗", en: "Buy & Instant Download ($9) ↗" },
+        buyP2: { url: "https://pttect.gumroad.com/l/3-industry-templates", th: "ซื้อ & ดาวน์โหลดทันที ($19) ↗", en: "Buy & Instant Download ($19) ↗" },
+        buyP3: { url: "https://pttect.gumroad.com/l/google-review-qr-kit", th: "ซื้อ & ดาวน์โหลดทันที ($7) ↗", en: "Buy & Instant Download ($7) ↗" }
+      };
+      Object.entries(gumroadLinks).forEach(([id, cfg]) => {
+        const btn = document.getElementById(id);
+        btn.href = cfg.url;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        btn.textContent = l === "th" ? cfg.th : cfg.en;
+      });
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
     }
 
