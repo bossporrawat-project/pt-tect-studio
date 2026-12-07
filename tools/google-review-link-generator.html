@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Google Review Link &amp; QR Code Generator | P.T. Tect Studio</title>
+  <meta name="description" content="Generate your direct Google Review link, high-resolution PNG QR code, and ready-to-send WhatsApp &amp; Email review request messages in seconds. 100% free, no signup required." />
+  <link rel="canonical" href="https://bossporrawat-project.github.io/pt-tect-studio/tools/google-review-link-generator.html" />
+  <meta property="og:title" content="Free Google Review Link & QR Code Generator | P.T. Tect Studio" />
+  <meta property="og:description" content="Create a direct Google Business Profile review link, downloadable PNG QR code, and customer review request templates instantly. Free & private." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bossporrawat-project.github.io/pt-tect-studio/tools/google-review-link-generator.html" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free Google Review Link & QR Code Generator",
+        "url": "https://bossporrawat-project.github.io/pt-tect-studio/tools/google-review-link-generator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "P.T. Tect Studio",
+          "url": "https://bossporrawat-project.github.io/pt-tect-studio/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I create a direct Google Review link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter your Google Place ID into the generator to automatically build the official https://search.google.com/local/writereview?placeid=YOUR_ID link, or paste your existing g.page review link directly to generate a scannable QR code."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the generated Google Review QR code expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The QR code encodes your direct Google Review URL statically with no redirect middleman, so it works forever with zero monthly fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my business data stored on any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything runs 100% locally in your browser. Nothing is uploaded, tracked, or stored."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #38bdf8;
+      --gold: #f59e0b;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(16,185,129,0.12), transparent 45%),
+                  radial-gradient(circle at top left, rgba(56,189,248,0.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 36px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .hero p { color: var(--muted); font-size: 1.03rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="url"], textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: #34d399; text-decoration: none; }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #334155; text-decoration: none; }
+    .btn-gold { background: var(--gold); color: #1c1917; }
+    .btn-gold:hover { background: #fbbf24; text-decoration: none; }
+
+    .output-box {
+      background: var(--bg);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 16px;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      color: #7dd3fc;
+    }
+
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .qr-card-preview {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 24px 22px 20px;
+      width: 100%;
+      max-width: 300px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      margin-bottom: 18px;
+    }
+    .qr-biz-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    .qr-stars { color: #f59e0b; font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 12px; }
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+    }
+    #qrcode img, #qrcode canvas {
+      border-radius: 6px;
+      max-width: 100%;
+    }
+    .qr-caption {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .templates-section { margin-top: 28px; }
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) { .tpl-grid { grid-template-columns: 1fr; } }
+    .tpl-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .tpl-box h3 { font-size: 0.92rem; color: #e2e8f0; margin-bottom: 8px; }
+    .tpl-text {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+      min-height: 82px;
+    }
+
+    .cta-banner {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 760px) { .cta-banner { grid-template-columns: 1fr; } }
+    .promo-card {
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,23,42,0.95));
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .promo-card.secondary {
+      background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.95));
+      border-color: rgba(245,158,11,0.3);
+    }
+    .promo-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .promo-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+
+    .faq { margin-top: 40px; }
+    .faq h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .faq-item {
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 { font-size: 0.98rem; margin-bottom: 6px; color: #f1f5f9; }
+    .faq-item p { font-size: 0.9rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="../index.html">P.T. Tect <span>Studio</span></a>
+    <div class="nav-links">
+      <a href="../index.html">Portfolio</a>
+      <a href="../templates.html">Digital Kits</a>
+      <a href="../demos/review-qr-kit.html">Poster Studio Demo</a>
+      <a href="wht-calculator.html">Thai WHT Tool</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <span class="badge">100% Free &bull; No Signup &bull; Never Expires</span>
+      <h1>Free Google Review Link &amp; QR Code Generator</h1>
+      <p>Create a direct 1-click Google Review link, download a crisp PNG QR code, and copy proven WhatsApp &amp; Email review request scripts for your business in 10 seconds.</p>
+    </header>
+
+    <section class="grid">
+      <!-- Left: Controls -->
+      <div class="card">
+        <h2>1. Enter Your Business Details</h2>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" id="tabPlaceId" type="button" onclick="setMode('placeid')">By Google Place ID</button>
+          <button class="tab-btn" id="tabDirectUrl" type="button" onclick="setMode('url')">By Direct Review URL</button>
+        </div>
+
+        <div class="field">
+          <label for="bizName">Business Name (shown on QR preview &amp; messages)</label>
+          <input type="text" id="bizName" value="Siam Boutique Hotel" placeholder="e.g., Sunset Dental Clinic" oninput="generateAll()" />
+        </div>
+
+        <div class="field" id="placeIdGroup">
+          <label for="placeId">Google Place ID</label>
+          <input type="text" id="placeId" value="ChIJN1t_tDeuEmsRUsoyG83frY4" placeholder="e.g., ChIJN1t_tDeuEmsRUsoyG83frY4" oninput="generateAll()" />
+          <p class="hint">
+            Don't know your Place ID? Find it in 15 seconds on
+            <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Google's Official Place ID Finder &rarr;</a>
+          </p>
+        </div>
+
+        <div class="field" id="directUrlGroup" style="display:none;">
+          <label for="directUrl">Google Review Share Link</label>
+          <input type="url" id="directUrl" placeholder="https://g.page/r/YourCode/review" oninput="generateAll()" />
+          <p class="hint">In Google Business Profile, click <strong>Ask for reviews</strong> and paste the <code>g.page/r/.../review</code> link here.</p>
+        </div>
+
+        <label style="margin-top:8px;">Your Direct Google Review Link</label>
+        <div class="output-box" id="generatedUrl">https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4</div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" onclick="copyText(currentUrl, 'Review link copied!')">Copy Review Link</button>
+          <a class="btn btn-secondary" id="testLinkBtn" href="https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4" target="_blank" rel="noopener">Test Link &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Right: QR Code -->
+      <div class="card qr-panel">
+        <h2 style="align-self:flex-start;">2. Instant Scannable QR Code</h2>
+        <div class="qr-card-preview">
+          <div class="qr-biz-title" id="previewBiz">Siam Boutique Hotel</div>
+          <div class="qr-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div id="qrcode"></div>
+          <div class="qr-caption">Scan to leave us a quick Google Review</div>
+        </div>
+        <div class="btn-row" style="justify-content:center; width:100%;">
+          <button class="btn btn-primary" type="button" onclick="downloadQR()">Download QR PNG</button>
+          <a class="btn btn-secondary" href="../demos/review-qr-kit.html">Print A4 Poster &rarr;</a>
+        </div>
+        <p class="hint" style="margin-top:10px;">Static QR code &mdash; works forever with zero subscriptions or scan limits.</p>
+      </div>
+    </section>
+
+    <!-- Ready-to-send templates -->
+    <section class="card templates-section">
+      <h2>3. Copy-Paste Review Request Templates (High Response Rate)</h2>
+      <div class="tpl-grid">
+        <div class="tpl-box">
+          <h3>WhatsApp / SMS (Short &amp; Friendly)</h3>
+          <div class="tpl-text" id="tplSms"></div>
+          <button class="btn btn-secondary" type="button" onclick="copyText(document.getElementById('tplSms').textContent, 'SMS template copied!')">Copy WhatsApp/SMS</button>
+        </div>
+        <div class="tpl-box">
+          <h3>Follow-up Email (Post-Checkout / Visit)</h3>
+          <div class="tpl-text" id="tplEmail"></div>
+          <button class="btn btn-secondary" type="button" onclick="copyText(document.getElementById('tplEmail').textContent, 'Email template copied!')">Copy Email Template</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Relevant Upgrades -->
+    <section class="cta-banner">
+      <div class="promo-card">
+        <h3>Need Printable A4/A5 Counter Stand Posters?</h3>
+        <p>Upgrade to our offline <strong>Google Review QR Poster Kit ($7)</strong> &mdash; includes 5 luxury hotel/clinic themes, custom logo upload, bilingual copy &amp; instant print-ready PDF export.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://pttect.gumroad.com/l/google-review-qr-kit" target="_blank" rel="noopener">Get Poster Kit ($7) &rarr;</a>
+          <a class="btn btn-secondary" href="../demos/review-qr-kit.html">Live Demo</a>
+        </div>
+      </div>
+      <div class="promo-card secondary">
+        <h3>Turn Google Maps Visitors Into Direct Bookings</h3>
+        <p>Getting more 5-star reviews? Make sure your website loads in under 2 seconds and converts mobile visitors. Hire P.T. Tect Studio on Fiverr for Speed Optimization or a 1-Page Modern Redesign.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="https://www.fiverr.com/s/AGYodyB" target="_blank" rel="noopener">Speed &amp; SEO Fix ($55)</a>
+          <a class="btn btn-secondary" href="https://www.fiverr.com/s/Q2N49zR" target="_blank" rel="noopener">Website Redesign ($95)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO FAQ -->
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do I find my Google Place ID?</h3>
+        <p>Open <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Google's Place ID Finder</a>, search your business name on the map, and copy the code starting with <code>ChIJ...</code>. Paste it above and we automatically build the direct review popup URL.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where should I put my Google Review QR code?</h3>
+        <p>The highest-converting spots for hotels, clinics, cafes, and salons are: reception/checkout counters, table tents, printed receipts/invoices, Wi-Fi login cards, and follow-up WhatsApp messages sent within 2 hours of checkout.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this QR code ever expire or require a monthly plan?</h3>
+        <p>Never. Unlike dynamic QR services that lock your code behind a paywall after 14 days, our generator creates a clean, direct static QR code pointing straight to Google.</p>
+      </div>
+    </section>
+
+    <footer>
+      Built by <a href="../index.html">P.T. Tect Studio</a> &bull; Fast Websites, Local SEO &amp; Automation Tools for Independent Businesses.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    let mode = 'placeid';
+    let currentUrl = 'https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4';
+    let qrInstance = null;
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.getElementById('tabPlaceId').classList.toggle('active', mode === 'placeid');
+      document.getElementById('tabDirectUrl').classList.toggle('active', mode === 'url');
+      document.getElementById('placeIdGroup').style.display = mode === 'placeid' ? 'block' : 'none';
+      document.getElementById('directUrlGroup').style.display = mode === 'url' ? 'block' : 'none';
+      generateAll();
+    }
+
+    function generateAll() {
+      const biz = (document.getElementById('bizName').value || 'Our Business').trim();
+      document.getElementById('previewBiz').textContent = biz;
+
+      if (mode === 'placeid') {
+        const pid = (document.getElementById('placeId').value || '').trim();
+        currentUrl = pid
+          ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(pid)
+          : 'https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID';
+      } else {
+        const raw = (document.getElementById('directUrl').value || '').trim();
+        currentUrl = raw || 'https://g.page/r/your-business/review';
+      }
+
+      document.getElementById('generatedUrl').textContent = currentUrl;
+      document.getElementById('testLinkBtn').href = currentUrl;
+
+      // Update templates
+      document.getElementById('tplSms').textContent =
+        `Hi! Thank you for visiting ${biz} today 😊 If you enjoyed your experience, would you mind leaving us a quick 30-second Google review? It really helps our small team:\n${currentUrl}`;
+
+      document.getElementById('tplEmail').textContent =
+        `Subject: Quick favor? How was your visit to ${biz}?\n\nHi [Customer Name],\n\nThank you so much for choosing ${biz}! We hope everything exceeded your expectations.\n\nIf you have 30 seconds, we would be truly grateful for a quick review on Google:\n${currentUrl}\n\nWarm regards,\nThe ${biz} Team`;
+
+      // Render QR
+      const qrBox = document.getElementById('qrcode');
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        qrInstance = new QRCode(qrBox, {
+          text: currentUrl,
+          width: 200,
+          height: 200,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+    }
+
+    function downloadQR() {
+      const qrBox = document.getElementById('qrcode');
+      const canvas = qrBox.querySelector('canvas');
+      const img = qrBox.querySelector('img');
+      let dataUrl = '';
+      if (canvas) {
+        // Add clean white padding around QR for reliable scanning
+        const pad = 24;
+        const out = document.createElement('canvas');
+        out.width = canvas.width + pad * 2;
+        out.height = canvas.height + pad * 2;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(canvas, pad, pad);
+        dataUrl = out.toDataURL('image/png');
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      const slug = (document.getElementById('bizName').value || 'google-review')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'google-review';
+      a.download = `${slug}-google-review-qr.png`;
+      a.href = dataUrl;
+      a.click();
+      showToast('QR PNG downloaded!');
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg || 'Copied!'));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    window.addEventListener('load', generateAll);
+  </script>
+</body>
+</html>
